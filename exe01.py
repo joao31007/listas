@@ -9,16 +9,28 @@ print("--- CADASTRO DE PRODUTOS ---")
 print("(Digite 'sair' no nome do produto para encerrar)\n")
 
 while True:
-    # Solicita o nome do produto
     nome = input("Nome do produto: ").strip()
     
-    # Condição de parada
     if nome.lower() == 'sair':
         break
     
-    # Solicita o preço do produto
     try:
         preco = float(input(f"Preço de '{nome}': R$ "))
     except ValueError:
         print("Preço inválido! Por favor, insira um número. Tente cadastrar o produto novamente.\n")
         continue
+    
+    total_produtos += 1
+    soma_precos += preco
+    
+    if preco > 100:
+        produtos_acima_100 += 1
+        
+    if total_produtos == 1 or preco > maior_preco:
+        maior_preco = preco
+        produto_mais_caro = nome
+
+    print("✅ Produto cadastrado com sucesso!\n")
+
+
+print("\n--- RESUMO DO CADASTRO ---")
