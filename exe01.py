@@ -19,7 +19,7 @@ while True:
     except ValueError:
         print("Preço inválido! Por favor, insira um número. Tente cadastrar o produto novamente.\n")
         continue
-    
+
     total_produtos += 1
     soma_precos += preco
     
@@ -34,3 +34,13 @@ while True:
 
 
 print("\n--- RESUMO DO CADASTRO ---")
+
+if total_produtos > 0:
+    media_precos = soma_precos / total_produtos
+    
+    print(f"Total de produtos cadastrados: {total_produtos}")
+    print(f"Produto mais caro: {produto_mais_caro} (R$ {maior_preco:.2f})")
+    print(f"Média de preços: R$ {media_precos:.2f}")
+    print(f"Produtos que custam mais de R$ 100: {produtos_acima_100}")
+else:
+    print("Nenhum produto foi cadastrado.")
